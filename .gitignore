@@ -4,3 +4,4 @@ sdkconfig
 sdkconfig.old
 keys/*.pem
 dependencies.lock
+dist/
