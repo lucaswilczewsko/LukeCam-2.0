@@ -935,6 +935,7 @@
         h('label', { class: 'f' }, h('span', null, 'Time zone'), tzSel), tzCustom,
         F.text('ntp', 'NTP server', { maxlength: 64 }),
         F.range('session_idle_min', 'Sign out after inactivity', 5, 240, (v) => v + ' min'),
+        F.toggle('status_led', 'Status LED', 'Dim green light on the board (the red power light is hard-wired and always on)'),
         F.save(),
         h('h3', { style: { marginTop: '18px' } }, 'Clock'),
         h('dl', { class: 'kv' }, h('dt', null, 'This browser'), devTime),

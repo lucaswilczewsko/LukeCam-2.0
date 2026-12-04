@@ -16,6 +16,7 @@
 #include "lc_events.h"
 #include "lc_http.h"
 #include "lc_ota.h"
+#include "lc_led.h"
 #include "nvs_flash.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -170,6 +171,7 @@ void app_main(void)
 
     esp_log_level_set("JPEG", ESP_LOG_NONE);   /* frames corrupted during flash writes are expected and discarded */
     lc_config_init();
+    lc_led_init();
     lc_audit_init();
     lc_audit(LC_AUD_INFO, NULL, NULL, "boot: firmware %s, reset reason %d", d->version, esp_reset_reason());
     lc_auth_init();

@@ -31,3 +31,4 @@
 #define LC_SD_PIN_D0       40
 
 #define LC_BTN_RESET_GPIO  0     /* BOOT button: hold 10 s for factory reset */
+#define LC_STATUS_LED_GPIO 48    /* on-board WS2812 RGB LED; -1 if the board has none */

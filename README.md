@@ -18,7 +18,7 @@ microSD (tested on an ESP32-S3 N16R8 "CAM" board: OV2640, 16 MB flash, 8 MB octa
 | Notifications | Webhook (HTTPS POST) per event, HMAC-SHA256 signed (`X-LukeCam-Signature`) |
 | Network | Setup hotspot (WPA2/WPA3, random per-device password), Wi-Fi scan/connect, automatic fallback hotspot if Wi-Fi is lost, mDNS (`https://<hostname>.local`), NTP |
 | Users | Administrator / viewer roles, up to 6 accounts, forced password change for temporary passwords |
-| System | Signed OTA updates with anti-downgrade + automatic rollback, settings export/import, reboot, factory reset (portal or 10 s BOOT button), certificate regeneration, device diagnostics (RAM, temperature, uptime), audit log |
+| System | Signed OTA updates with anti-downgrade + automatic rollback, on-board status LED switch (off by default), settings export/import, reboot, factory reset (portal or 10 s BOOT button), certificate regeneration, device diagnostics (RAM, temperature, uptime), audit log |
 
 ## Security design
 
@@ -135,7 +135,7 @@ On a second Mac: copy the `tools` folder and double-click **`LukeCam Test.comman
 ## Hardware / pin map
 
 `main/lc_board.h` — camera on the ESP32-S3-EYE pinout (XCLK 15, SIOD 4, SIOC 5, D0–D7 = 11,9,8,10,12,18,17,16,
-VSYNC 6, HREF 7, PCLK 13), microSD on SDMMC 1-bit (CLK 39, CMD 38, D0 40), BOOT button GPIO 0.
+VSYNC 6, HREF 7, PCLK 13), microSD on SDMMC 1-bit (CLK 39, CMD 38, D0 40), BOOT button GPIO 0, WS2812 status LED GPIO 48 (`-1` if none).
 Use a FAT32 microSD (≤32 GB SDHC recommended).
 
 ## Source layout

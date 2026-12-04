@@ -99,6 +99,7 @@ static void set_defaults(lc_config_t *c)
     c->motion_snapshot = true;
     c->motion_cooldown_s = 20;
     c->session_idle_min = 30;
+    c->status_led = false;
 }
 
 /* ---------- validation helpers ---------- */
@@ -222,6 +223,7 @@ static esp_err_t apply(lc_config_t *c, const cJSON *j, char *err, size_t errlen)
     TRY(get_int(j, "motion_cooldown_s", 5, 300, &c->motion_cooldown_s, err, errlen));
 
     TRY(get_bool(j, "privacy", &c->privacy, err, errlen));
+    TRY(get_bool(j, "status_led", &c->status_led, err, errlen));
 
     TRY(get_bool(j, "webhook_en", &c->webhook_en, err, errlen));
     {
@@ -290,6 +292,7 @@ cJSON *lc_config_to_json(bool include_secrets)
     cJSON_AddBoolToObject(j, "motion_snapshot", c->motion_snapshot);
     cJSON_AddNumberToObject(j, "motion_cooldown_s", c->motion_cooldown_s);
     cJSON_AddBoolToObject(j, "privacy", c->privacy);
+    cJSON_AddBoolToObject(j, "status_led", c->status_led);
     cJSON_AddBoolToObject(j, "webhook_en", c->webhook_en);
     cJSON_AddStringToObject(j, "webhook_url", c->webhook_url);
     cJSON_AddBoolToObject(j, "webhook_secret_set", c->webhook_secret[0] != 0);

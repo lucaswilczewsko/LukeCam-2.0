@@ -42,6 +42,7 @@ typedef struct {
     int motion_cooldown_s;/* 5..300 */
     /* privacy */
     bool privacy;
+    bool status_led;      /* on-board RGB LED lit */
     /* notifications */
     bool webhook_en;
     char webhook_url[161];

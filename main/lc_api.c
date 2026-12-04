@@ -15,6 +15,7 @@
 #include "lc_wifi.h"
 #include "lc_tls.h"
 #include "lc_ota.h"
+#include "lc_led.h"
 #include "lc_avi.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -319,6 +320,7 @@ static esp_err_t h_config_set(httpd_req_t *req)
     if (strcmp(before.ntp, after.ntp)) lc_wifi_restart_sntp();
     if (before.privacy != after.privacy)
         lc_audit(LC_AUD_INFO, c.s.user, c.ip, "privacy mode %s", after.privacy ? "ON" : "OFF");
+    if (before.status_led != after.status_led) lc_led_apply();
     lc_audit(LC_AUD_INFO, c.s.user, c.ip, "settings changed");
     memset(&before, 0, sizeof(before));
     memset(&after, 0, sizeof(after));
